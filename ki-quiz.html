@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Check – Was weißt du wirklich? · Titus Wagner</title>
+<style>
+:root{--bg:#f2f6fc;--card:#fff;--line:#d9e2f0;--tx:#1b2433;--mu:#5b6a82;--ac:#2563eb;--ac2:#0ea5e9;--ok:#16a34a;--bad:#dc2626;--warn:#b45309;--soft:#f6f9ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.mono{font-family:inherit}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 54px}
+.hero .in{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.hero a{color:#fff;font-weight:600}
+.hero span{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+.wrap{max-width:820px;margin:-38px auto 0;padding:0 16px 40px}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ac);background:#e6efff;border-radius:999px;padding:4px 12px;margin-bottom:6px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:.2em 0 .4em}
+h2{font-size:clamp(20px,4vw,25px);line-height:1.3;margin:.3em 0 1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,30px);margin-top:20px;box-shadow:0 4px 18px rgba(37,99,235,.08)}
+.btn{font:inherit;cursor:pointer;border:0;background:var(--ac);color:#fff;border-radius:12px;padding:13px 24px;min-height:48px;font-weight:700;box-shadow:0 2px 0 #1b47b3}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--mu);border:1px solid var(--line);font-weight:500;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:54px}
+.opt:hover{border-color:var(--ac)}
+.opt.sel{border-color:var(--ac);background:#e6efff}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-size:15px}
+.opt.sel b{background:var(--ac);color:#fff}
+label.tag{margin-top:12px}
+input[type=text]{width:100%;font:inherit;color:var(--tx);background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+input:focus{outline:0;border-color:var(--ac)}
+.bar{height:10px;background:#e3eaf6;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:6px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--mu);margin-bottom:8px}
+.warn{background:#fff4e0;border:2px solid #f5a524;color:#7a4300;border-radius:12px;padding:12px 14px;margin:14px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.cat .bar{margin-top:8px}
+.gap{border-left:5px solid var(--bad);padding:10px 14px;margin:12px 0;background:#fff5f5;border-radius:0 12px 12px 0}
+.gap small{color:var(--mu);display:block;font-size:15px}
+.big{font-size:clamp(40px,10vw,64px);font-weight:800;color:var(--ac);line-height:1}
+.ord{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.ord .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.ord .tx{flex:1 1 200px}
+.mv,.yn{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:10px;min-width:48px;min-height:46px;padding:6px 12px;color:var(--tx)}
+.mv:disabled{opacity:.3;cursor:default}
+.yn.on{border-color:var(--ac);background:#e6efff;color:var(--ac);font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mu);text-align:center}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in"><a href="https://talos-val.github.io/project-data" target="_blank" rel="noopener">← Alle Projekte</a><span>Quiz · Interaktiv · KI</span></div></header>
+<div class="wrap">
+  <div id="app"></div>
+  <footer>© 2026 Titus Wagner · <a href="https://talos-val.github.io/project-data" target="_blank" rel="noopener">talos-val.github.io/project-data</a><br>Zur freien Nutzung mit Nennung des Urhebers.</footer>
+</div>
+<script>
+const CATS=["Machine Learning","Tokensystem","Prediction","Firmen","Risiken","Rechtslage"];
+// [Kategorie, Frage, [richtig, falsch, falsch, falsch], [Schlagwort-Stämme], Erklärung]
+const Q=[
+[0,"Was bedeutet „Machine Learning“?",["Ein Computer erkennt Muster in vielen Daten, statt dass ihm jede Regel einzeln vorgegeben wird.","Ein Roboter besucht eine Schule und lernt von Lehrern.","Ein Programmierer schreibt für jede mögliche Situation eine feste Antwort.","Der Computer wird automatisch klüger, sobald er im Internet ist."],["muster","daten","trainier","statistik","wahrscheinlich","lern","neural","netz","neuron","algorithm","modell","vernetz"],"Beim Machine Learning findet ein Modell Muster in Daten, statt feste Regeln zu bekommen."],
+[0,"Wie wird ein Sprachmodell wie ChatGPT hauptsächlich trainiert?",["Mit riesigen Textmengen, aus denen es lernt, welche Wörter aufeinander folgen.","Ein Mensch erklärt ihm jede Antwort einzeln von Hand.","Es liest einmal ein Lexikon und merkt sich alles Wort für Wort.","Es wird mit einer großen Datenbank aus fertigen Antworten verbunden."],["text","daten","trainings","wort","muster"],"Das Modell wird mit gewaltigen Textmengen trainiert und lernt Wortfolgen."],
+[0,"Was sind „Trainingsdaten“?",["Beispiele (z. B. Texte oder Bilder), an denen die KI ihre Muster lernt.","Die Daten, die der Nutzer später eintippt.","Die Passwörter der Entwickler.","Der Stromverbrauch während des Betriebs."],["beispiel","daten","lern","text","bild","muster"],"Trainingsdaten sind die Beispiele, aus denen die KI lernt."],
+[0,"Was passiert, wenn die Trainingsdaten einseitig sind?",["Die KI übernimmt die Einseitigkeit (Bias) und kann unfaire Ergebnisse liefern.","Nichts, die KI gleicht das von selbst aus.","Die KI weigert sich zu antworten.","Die KI wird dadurch besonders genau."],["bias","vorurteil","verzerr","einseitig","diskrimin","unfair"],"Einseitige Daten führen zu Bias, also verzerrten und teils unfairen Antworten."],
+[0,"Versteht eine KI wie ChatGPT Inhalte so wie ein Mensch?",["Nein, sie rechnet mit Wahrscheinlichkeiten und hat kein echtes Verständnis.","Ja, sie versteht alles genauso wie wir.","Ja, aber nur Englisch.","Nein, sie kopiert immer ganze Sätze aus dem Internet."],["wahrscheinlich","berechn","rechn","statistik","verständnis","bewusst","muster"],"Sprachmodelle berechnen Wahrscheinlichkeiten; ein menschliches Verständnis haben sie nicht."],
+[1,"Was ist ein „Token“?",["Ein Textstück (Wort, Wortteil oder Zeichen), in das der Text zerlegt wird.","Ein Passwort für den KI-Zugang.","Eine Münze, mit der man KI bezahlt.","Ein einzelner Buchstabe, nie mehr."],["wortteil","silbe","textstück","zerleg","wort","zeichen","einheit","stück"],"Tokens sind die Bausteine, in die ein Text zerlegt wird."],
+[1,"Warum werden Texte in Tokens umgewandelt?",["Der Computer rechnet mit Zahlen, deshalb bekommt jedes Token eine Zahl.","Damit die KI den Text schöner formatieren kann.","Damit der Text kürzer und geheim wird.","Damit Menschen den Text besser lesen können."],["zahl","id","rechn","umwandel","code","nummer"],"Jedes Token bekommt eine Zahl, denn der Computer kann nur mit Zahlen rechnen."],
+[1,"Was beschreibt das „Kontextfenster“?",["Wie viele Tokens die KI gleichzeitig berücksichtigen kann. Älteres kann „vergessen“ werden.","Das Fenster, in dem du den Chat siehst.","Die Zeit, die die KI zum Antworten braucht.","Die Anzahl der Sprachen, die sie kann."],["token","maximal","gedächtnis","begrenz","vergess","länge","limit","kontext"],"Das Kontextfenster ist die begrenzte Tokenmenge, die die KI auf einmal im Blick hat."],
+[1,"Warum verzählt sich eine KI manchmal bei Buchstaben, z. B. „Wie viele R hat Erdbeere?“",["Sie sieht Tokens (Wortteile) und nicht einzelne Buchstaben.","Sie kann nicht rechnen, weil sie zu langsam ist.","Sie will den Nutzer absichtlich ärgern.","Sie hat die Rechtschreibung nie gelernt."],["token","wortteil","zerleg","buchstabe","silbe"],"Die KI arbeitet mit Tokens, deshalb sieht sie einzelne Buchstaben kaum."],
+[2,"Was macht ein Sprachmodell im Kern bei jeder Antwort?",["Es sagt immer wieder das wahrscheinlich nächste Token voraus.","Es schlägt die Antwort in einer Datenbank nach.","Es denkt nach und entscheidet dann, was wahr ist.","Es fragt im Hintergrund einen Menschen."],["nächst","vorhersage","predict","wahrscheinlich","token","wort","voraus"],"Das Modell sagt Token für Token das wahrscheinlich nächste voraus (Prediction)."],
+[2,"Warum „erfindet“ eine KI manchmal Fakten (Halluzination)?",["Sie erzeugt plausibel klingenden Text, prüft aber nicht, ob er stimmt.","Sie lügt absichtlich, um klüger zu wirken.","Das Internet war gerade zu langsam.","Sie wurde gehackt."],["wahrscheinlich","plausibel","erfind","halluzin","vorhersage","nicht prüf","klingt","stimmt nicht"],"Die KI sagt Wahrscheinliches voraus, ohne die Wahrheit zu prüfen."],
+[2,"Du stellst dieselbe Frage zweimal und bekommst zwei verschiedene Antworten. Warum?",["Bei der Auswahl des nächsten Tokens spielt Zufall mit (z. B. „Temperatur“).","Die KI hat sich zwischendurch neu programmiert.","Eine der Antworten ist immer falsch.","Das passiert nur bei Fehlern."],["zufall","wahrscheinlich","temperatur","variation","token","verschieden"],"Die Auswahl aus den wahrscheinlichen Tokens enthält Zufall."],
+[2,"Eine KI formuliert sehr selbstsicher. Was sagt das über die Richtigkeit?",["Nichts. Der Ton ist nur Teil der Vorhersage, richtig muss die Antwort nicht sein.","Es ist ein Beweis, dass sie stimmt.","Selbstsichere Antworten sind immer geprüft.","Sie klingt nur selbstsicher, wenn mehrere Menschen zugestimmt haben."],["prüf","nicht richtig","falsch","klingt","ton","vorhersage","überzeug","stil","quelle"],"Selbstsicherer Ton bedeutet nicht, dass es stimmt. Immer prüfen."],
+[3,"Warum sind Nutzereingaben für KI-Firmen wertvoll?",["Sie können gespeichert und zum Weitertrainieren oder für Geschäftsmodelle genutzt werden.","Sie werden sofort gelöscht und haben keinen Wert.","Sie dienen nur der Rechtschreibprüfung.","Sie werden an die Schule geschickt."],["daten","training","geld","gewinn","verdien","speicher","wertvoll","werbung"],"Daten sind für Firmen wertvoll, weil sie Modelle verbessern und Geld bringen können."],
+[3,"Welche Firma ist besonders bekannt für die Chips (GPUs), auf denen viele KI-Modelle trainiert werden?",["Nvidia","Spotify","Netflix","Nintendo"],["nvidia","gpu","grafik","chip","rechenleistung","prozessor"],"Nvidia stellt die Grafikchips her, die für das KI-Training genutzt werden."],
+[4,"Was ist ein „Deepfake“?",["Ein mit KI erzeugtes oder verändertes Bild, Video oder Audio, das echt wirken soll.","Ein besonders tiefer Server der KI-Firma.","Ein Virus, der Handys löscht.","Ein verschlüsseltes Passwort."],["fake","gefälscht","manipul","video","bild","stimme","ki-generiert","erzeugt","täusch","künstlich"],"Deepfakes sind KI-gefälschte Medien, die täuschend echt wirken."],
+[4,"Warum solltest du keine privaten Daten oder Passwörter in KI-Chats eingeben?",["Eingaben können gespeichert und eventuell zum Training genutzt oder weitergegeben werden.","Die KI kann Passwörter nicht lesen.","Die KI wird davon müde.","Es kostet zusätzliche Tokens, deshalb wird es verboten."],["speicher","daten","training","datenschutz","privat","weitergegeben","sicherheit"],"Eingaben können gespeichert werden. Private Daten gehören nicht in einen Chat."],
+[4,"Du fragst eine KI bei einem Gesundheitsproblem. Was ist am sinnvollsten?",["Die Antwort nur als Hinweis sehen und mit einer Ärztin, einem Arzt oder verlässlichen Quellen prüfen.","Der Antwort blind vertrauen, weil sie so sicher klingt.","Das Problem ignorieren, wenn die KI es für harmlos hält.","Medikamente nach KI-Angaben dosieren."],["prüf","arzt","quelle","falsch","halluzin","nicht sicher","verlässlich","ärztin"],"KI kann falsche Ratschläge geben. Bei Gesundheit immer fachlich prüfen lassen."],
+[5,"Wie heißt das große EU-Gesetz, das den Umgang mit KI regelt?",["AI Act (KI-Verordnung)","KI-Führerscheingesetz","Digital-Roboter-Grundgesetz","Tokensteuer-Verordnung"],["ai act","ki-verordnung","verordnung","eu","gesetz","regel"],"Der AI Act ist die KI-Verordnung der EU, die KI nach Risiko einstuft."],
+[5,"Darf man mit KI Foto oder Stimme einer echten Person ohne Erlaubnis fälschen und veröffentlichen?",["Nein, das kann Persönlichkeitsrechte verletzen und strafbar sein.","Ja, solange es als Spaß gemeint ist.","Ja, wenn man „KI“ dazuschreibt.","Ja, Bilder im Internet gehören allen."],["persönlichkeit","recht am eigenen bild","strafbar","erlaubnis","einwilligung","datenschutz","verbot","gesetz","illegal"],"Ohne Einwilligung verletzt das Persönlichkeitsrechte und kann strafbar sein."]
+];
+const $=s=>document.querySelector(s),app=$("#app"),L="ABCD";
+let i,res,pick,order,gi,cur,PR;
+function intro(){app.innerHTML=`<div class="card"><div class="tag mono">Quiz · KI · Klasse 8</div><h1>KI-Check: Was weißt du wirklich?</h1>
+<p>20 Fragen zu <b>Machine Learning, Tokens, Prediction, Firmen, Risiken und Recht</b>. Das ist <b>kein Test mit Note</b>, sondern ein Check, was du schon weißt.</p>
+<p>Wähle bei jeder Frage eine Antwort. Danach folgt ein <b>praktischer Teil mit 4 Minispielen</b>. Wenn du etwas nicht weißt, wähle „Weiß ich nicht“, anstatt zu raten. Das ist völlig okay und hilft bei der Auswertung.</p>
+<button class="btn" id="go">Quiz starten →</button></div>`;$("#go").onclick=start}
+function start(){i=0;res=[];PR=[];show()}
+function show(){const q=Q[i];pick=null;
+order=[0,1,2,3].sort(()=>Math.random()-.5);
+app.innerHTML=`<div class="card"><div class="meta mono"><span>Frage ${i+1} / ${Q.length}</span><span></span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+<h2 style="margin-top:20px">${q[1]}</h2>
+<div id="opts">${order.map((o,k)=>`<button class="opt" data-k="${k}"><b class="mono">${L[k]}</b>${q[2][o]}</button>`).join("")}</div>
+<div class="row"><button class="btn" id="ok" disabled>Antworten</button><button class="btn ghost" id="dk">Weiß ich nicht</button></div></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.k;document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));chk()});
+$("#ok").onclick=submit;$("#dk").onclick=()=>next("unsure");}
+function chk(){$("#ok").disabled=pick===null}
+function submit(){next(order[pick]===0?"known":"wrong")}
+function next(r){res[i]=r;i++;i<Q.length?show():pintro()}
+function summary(){
+const ok=r=>r==="known",known=res.filter(ok).length,pc=Math.round(known/Q.length*100);
+const cats=CATS.map((c,ci)=>{const ix=Q.map((q,k)=>q[0]===ci?k:-1).filter(k=>k>=0),n=ix.filter(k=>ok(res[k])).length;return{c,n,t:ix.length,p:Math.round(n/ix.length*100)}});
+const gaps=Q.map((q,k)=>({q,k})).filter(o=>!ok(res[o.k]));
+app.innerHTML=`<div class="card"><div class="tag mono">Auswertung</div><h1>Dein Ergebnis</h1>
+<div class="big mono">${known}/${Q.length}</div><p>Fragen richtig beantwortet</p>
+<div class="bar"><i style="width:${pc}%"></i></div></div>
+<div class="card"><h2>Deine Themenbereiche</h2><div class="grid">${cats.map(o=>`<div class="cat"><b>${o.c}</b><div class="mono" style="color:var(--mu);font-size:15px">${o.n} von ${o.t} sicher · ${o.p}%</div><div class="bar"><i style="width:${o.p}%;background:${o.p>=70?"var(--ok)":o.p>=40?"#f59e0b":"var(--bad)"}"></i></div></div>`).join("")}</div>
+<p style="color:var(--mu);margin-bottom:0">Wichtigste Bereiche: <b>Machine Learning, Tokensystem und Prediction</b>. Wer diese versteht, erkennt Fehler und schlechte Ratschläge einer KI viel leichter.</p></div>
+<div class="card"><h2>Praktischer Teil</h2><div class="grid">${GM.map((g,k)=>{const p=Math.round(PR[k].s/PR[k].n*100);return `<div class="cat"><b>${g.t}</b><div style="color:var(--mu);font-size:15px">${g.c} · ${PR[k].s} von ${PR[k].n} richtig</div><div class="bar"><i style="width:${p}%;background:${p>=70?"var(--ok)":p>=40?"#f59e0b":"var(--bad)"}"></i></div></div>`}).join("")}</div>${PR.every((r,k)=>r.s===r.n)?"<p>Alle Minispiele perfekt gelöst!</p>":GM.map((g,k)=>PR[k].s<PR[k].n?`<div class="gap"><b>${g.t}:</b> noch nicht ganz sicher<small>→ ${g.e}</small></div>`:"").join("")}</div>
+<div class="card"><h2>${gaps.length?"Das solltest du dir nochmal ansehen":"Stark! Du hast alles sicher gewusst."}</h2>
+${gaps.map(o=>`<div class="gap"><b>${CATS[o.q[0]]}:</b> ${o.q[1]}<small>${res[o.k]==="unsure"?"Du wusstest es nicht.":"Antwort nicht richtig."} → ${o.q[4]}</small></div>`).join("")}
+<div class="row"><button class="btn" id="again">Quiz neu starten</button></div></div>`;
+$("#again").onclick=start;window.scrollTo(0,0)}
+const GM=[
+{t:"Wie entsteht eine KI-Antwort?",c:"Tokensystem",k:"order",h:"Bringe die Schritte in die richtige Reihenfolge (oben = zuerst). Nutze ▲ und ▼.",it:["Dein Text wird eingegeben","Der Text wird in Tokens zerlegt","Jedes Token wird in eine Zahl umgewandelt","Das Modell berechnet Wahrscheinlichkeiten für das nächste Token","Ein Token wird ausgewählt und angehängt","Die Tokens werden wieder zu Text zusammengesetzt"],e:"Richtig: Eingabe → in Tokens zerlegen → Tokens in Zahlen umwandeln → Wahrscheinlichkeiten berechnen → Token auswählen → zu Text zusammensetzen."},
+{t:"Was kommt als Nächstes?",c:"Prediction",k:"order",h:"Satzanfang: „Ich putze mir morgens die …“ Sortiere die Wörter von WAHRSCHEINLICH (oben) bis UNWAHRSCHEINLICH (unten).",it:["Zähne","Schuhe","Wolken","Logarithmus"],e:"Die KI wählt, was nach ihren Trainingstexten am wahrscheinlichsten folgt: Zähne, Schuhe, Wolken, Logarithmus. Durch Zufall (Temperatur) kann aber auch ein weniger wahrscheinliches Wort gewählt werden."},
+{t:"Darf das in den KI-Chat?",c:"Risiken & Recht",k:"sort",h:"Entscheide bei jedem Beispiel, ob es in einen KI-Chat darf oder lieber nicht.",it:[["Eine Frage zur Photosynthese",1],["Mein Handy-Passwort",0],["Ideen für ein Referat über Vulkane",1],["Name, Adresse und Foto einer Mitschülerin",0],["Ein Deepfake-Video von meinem Lehrer, ohne ihn zu fragen",0],["Hilfe beim Erklären einer Matheaufgabe",1]],e:"Passwörter sowie Daten und Fotos anderer gehören nicht in den Chat. Fälschungen echter Personen (Deepfakes) verletzen Persönlichkeitsrechte. Normale Lern- und Ideenfragen sind in Ordnung."},
+{t:"Fehlerjagd",c:"Halluzinationen",k:"hunt",h:"Eine KI hat diese Sätze geschrieben, alle klingen gleich sicher. Tippe die Sätze an, die FALSCH sind.",it:[["Berlin ist die Hauptstadt von Deutschland.",0],["Der Rhein mündet in die Ostsee.",1],["Wasser siedet auf Meereshöhe bei etwa 100 °C.",0],["Die Erde hat zwei Monde.",1],["Ein erwachsener Mensch hat etwa 206 Knochen.",0],["Der Mount Everest liegt in den Alpen.",1]],e:"Falsch waren: Der Rhein mündet in die Nordsee, die Erde hat nur einen Mond und der Mount Everest liegt im Himalaya. Eine KI klingt auch bei Fehlern sicher, deshalb immer prüfen."}
+];
+function pintro(){app.innerHTML=`<div class="card"><div class="tag">Praktischer Prüfungsteil</div><h1>Jetzt wird es praktisch</h1><p>Vier Minispiele: Du bringst Schritte in Reihenfolge, sortierst und prüfst eine KI-Antwort. Auch hier wird nichts verraten, die Auswertung kommt am Ende.</p><button class="btn" id="go">Los geht’s →</button></div>`;$("#go").onclick=()=>{gi=0;game()};window.scrollTo(0,0)}
+function game(){const g=GM[gi],n=g.it.length;
+if(g.k==="order"){do cur=g.it.map((_,x)=>x).sort(()=>Math.random()-.5);while(cur.every((x,p)=>x===p))}
+else cur=g.it.map(()=>g.k==="hunt"?0:null);
+app.innerHTML=`<div class="card"><div class="meta"><span>Praktischer Teil · Spiel ${gi+1} / ${GM.length}</span><span>${g.c}</span></div><div class="bar"><i style="width:${gi/GM.length*100}%"></i></div><h2 style="margin-top:20px">${g.t}</h2><p style="color:var(--mu)">${g.h}</p><div id="gb"></div><div class="row"><button class="btn" id="fin">Fertig</button></div></div>`;
+gbody();
+$("#fin").onclick=()=>{PR[gi]={s:g.k==="order"?cur.filter((x,p)=>x===p).length:g.it.filter((a,x)=>cur[x]===a[1]).length,n};gi++;gi<GM.length?game():summary()};
+window.scrollTo(0,0)}
+function gbody(){const g=GM[gi],b=$("#gb");
+if(g.k==="order")b.innerHTML=cur.map((x,p)=>`<div class="ord"><span class="n">${p+1}</span><span class="tx">${g.it[x]}</span><button class="mv" data-p="${p}" data-d="-1" aria-label="nach oben" ${p?"":"disabled"}>▲</button><button class="mv" data-p="${p}" data-d="1" aria-label="nach unten" ${p<cur.length-1?"":"disabled"}>▼</button></div>`).join("");
+else if(g.k==="sort")b.innerHTML=g.it.map((a,x)=>`<div class="ord"><span class="tx">${a[0]}</span><button class="yn ${cur[x]===1?"on":""}" data-x="${x}" data-v="1">✓ Darf rein</button><button class="yn ${cur[x]===0?"on":""}" data-x="${x}" data-v="0">✗ Lieber nicht</button></div>`).join("");
+else b.innerHTML=g.it.map((a,x)=>`<button class="opt ${cur[x]?"sel":""}" data-x="${x}"><b>${cur[x]?"⚠":x+1}</b>${a[0]}</button>`).join("");
+b.querySelectorAll("button").forEach(el=>el.onclick=()=>{const d=el.dataset;
+if(g.k==="order"){const p=+d.p,q=p+ +d.d;[cur[p],cur[q]]=[cur[q],cur[p]]}
+else if(g.k==="sort")cur[+d.x]=+d.v;
+else cur[+d.x]^=1;
+gbody()});
+$("#fin").disabled=g.k==="sort"&&cur.includes(null)}
+intro();
+</script>
+</body>
+</html>
